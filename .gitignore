@@ -4,3 +4,5 @@ build/
 .env
 .env.local
 .DS_Store
+.pendo-build/
+web/src/pendo-build.js
