@@ -20,7 +20,17 @@ export default function App() {
       setState(await fn());
       trackEvent(name);
     } catch (e) {
-      setError((e as Error).message);
+      const errorMessage = (e as Error).message;
+      setError(errorMessage);
+      // Track Event: a counter API call (load, increment, decrement, reset, or
+      // refresh) failed. The demo-* events above only fire on success.
+      if (typeof window !== "undefined") {
+        window.pendo?.track?.("counter_action_failed", {
+          action: name,
+          errorMessage: errorMessage.slice(0, 200),
+          counter: state.counter,
+        });
+      }
     }
   };
 
